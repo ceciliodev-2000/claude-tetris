@@ -60,7 +60,17 @@ jobs:
                `gh issue comment ${{ github.event.issue.number }} --edit-last --create-if-none --body-file diagnostico.md`
                (así se actualiza el mismo comentario en lugar de crear uno nuevo).
 
-            El diagnóstico va en español, en Markdown, y servirá de base para implementar la solución.
+            El diagnóstico va en español y servirá de base para implementar la solución.
+
+            Todo lo que comentes tiene que estar en un formato Markdown que GitHub entienda
+            (GitHub Flavored Markdown):
+            - Encabezados con `##` y `###`, y listas con `-` o `1.`.
+            - Nombres de archivos, funciones y variables entre comillas invertidas.
+            - Bloques de código con triple comilla invertida indicando el lenguaje (por ejemplo `js`).
+            - Las tareas del plan de implementación como lista de verificación (`- [ ]`).
+            - Deja una línea en blanco antes y después de encabezados, listas, tablas y bloques de código.
+            - No envuelvas el comentario entero en un bloque de código.
+
             Usa esta estructura:
 
             ## 🔍 Diagnóstico automático
