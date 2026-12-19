@@ -45,6 +45,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Game Over** con opción de reinicio.
 - **Pantalla de inicio** con botón **Jugar**.
 - **Records locales**: top 5 con nombre, mejor combo y líneas máximas.
+- **Skins** visuales seleccionables (Retro, Neon, Pastel y Pixel art).
 
 ---
 
@@ -92,6 +93,17 @@ Después abre `http://localhost:8000` en el navegador.
 Mientras el menú de pausa está abierto, las teclas del juego quedan bloqueadas. El **nivel inicial** elegido en el menú se aplica al empezar la siguiente partida, sin alterar la partida en curso.
 
 El botón **Modo claro / Modo oscuro** del panel lateral cambia el tema. Por defecto el juego arranca en modo oscuro.
+
+El selector **SKIN** del panel lateral cambia la apariencia de las piezas sin recargar la página:
+
+| Skin          | Apariencia                                             |
+| ------------- | ------------------------------------------------------ |
+| **Retro**     | Bloques cuadrados de colores planos (por defecto)      |
+| **Neon**      | Fondo negro y piezas con resplandor (en ambos temas)   |
+| **Pastel**    | Colores suaves y bordes redondeados                    |
+| **Pixel art** | Textura de píxeles sobre cada bloque                   |
+
+La elección se guarda en `localStorage` (clave `tetris.skin`) y se recupera al volver a abrir el juego.
 
 ---
 
@@ -190,7 +202,8 @@ Algunos parámetros fáciles de tunear en `game.js`:
 | `COLS`         | Columnas del tablero                     | `10`                  |
 | `ROWS`         | Filas del tablero                        | `20`                  |
 | `BLOCK`        | Tamaño en píxeles de cada celda          | `30`                  |
-| `COLORS`       | Paleta de colores por tipo de pieza      | 7 colores             |
+| `COLORS`       | Paleta de colores de la skin Retro       | 7 colores             |
+| `SKINS`        | Paleta y dibujo de bloque de cada skin   | 4 skins               |
 | `LINE_SCORES`  | Puntos por 1, 2, 3 o 4 líneas eliminadas | `[0,100,300,500,800]` |
 | `dropInterval` | Velocidad inicial de caída en ms         | `1000`                |
 

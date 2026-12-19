@@ -408,3 +408,19 @@ kbd {
   color: var(--danger);
   border-color: var(--danger);
 }
+
+/* ---- Selector de skin ---- */
+#skin-select {
+  background: var(--canvas-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#skin-select:hover {
+  border-color: var(--accent);
+}
