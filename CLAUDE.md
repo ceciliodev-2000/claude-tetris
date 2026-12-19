@@ -18,7 +18,7 @@ node --check game.js           # solo comprueba la sintaxis
 
 ## Arquitectura
 
-Toda la lógica está en `game.js`, un único script clásico (sin módulos) que guarda el estado en variables globales y llama a `init()` al cargar. `init()` es también la vía de reinicio, así que cualquier estado nuevo debe reiniciarse ahí.
+Toda la lógica está en `game.js`, un único script clásico (sin módulos) que guarda el estado en variables globales. Al cargar muestra `#start-screen` y es el botón "Jugar" el que llama a `init()` (antes de eso `current` no existe). `init()` es también la vía de reinicio, así que cualquier estado nuevo debe reiniciarse ahí.
 
 - **Los valores de las celdas son índices de color.** `board` es una matriz `ROWS × COLS` con `0` (vacía) o `1–7`. Las matrices de `PIECES` están rellenas con su propio número de tipo, así que `PIECES` y `COLORS` son arrays paralelos. `randomPiece()` tiene el 7 escrito a mano.
 - **Todo movimiento se valida con `collide(shape, x, y)`**, incluidos los wall kicks (`tryRotate`), la pieza fantasma (`ghostY`) y la detección de game over (`spawn`).

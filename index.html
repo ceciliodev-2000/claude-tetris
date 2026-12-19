@@ -53,6 +53,22 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="gameover-records" class="hidden">
+          <p id="record-msg" aria-live="polite"></p>
+          <form id="record-form" class="hidden" autocomplete="off">
+            <input id="record-name" type="text" maxlength="12" placeholder="Tu nombre" aria-label="Nombre del jugador" />
+            <button type="submit">Guardar</button>
+          </form>
+          <div class="records" data-highlight="true">
+            <table>
+              <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Combo</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="records-empty">Aún no hay records</p>
+            <p class="records-best"></p>
+            <button type="button" class="records-reset">Borrar records</button>
+          </div>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
@@ -80,6 +96,22 @@
           </select>
         </label>
         <p class="pause-hint">El nivel se aplica en la próxima partida</p>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-box">
+        <p class="start-title">RECORDS</p>
+        <div class="records">
+          <table>
+            <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Combo</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="records-empty">Aún no hay records</p>
+          <p class="records-best"></p>
+          <button type="button" class="records-reset">Borrar records</button>
+        </div>
+        <button id="play-btn" type="button">Jugar</button>
       </div>
     </div>
   </div>
