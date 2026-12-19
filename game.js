@@ -108,8 +108,8 @@ function clearLines() {
   if (cleared) {
     lines += cleared;
     score += (LINE_SCORES[cleared] || 0) * level;
-    level = Math.floor(lines / 10) + 1;
-    dropInterval = Math.max(100, 1000 - (level - 1) * 90);
+    level = Math.max(gameStartLevel, Math.floor(lines / 10) + 1);
+    dropInterval = dropIntervalFor(level);
     updateHUD();
   }
 }
@@ -232,13 +232,14 @@ function togglePause() {
   if (gameOver) return;
   paused = !paused;
   if (!paused) {
+    closePauseMenu();
+    ignoreRepeat = true;
+    dropAccum = 0;
     lastTime = performance.now();
     loop(lastTime);
   } else {
     cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlay.classList.remove('hidden');
+    openPauseMenu();
   }
 }
 
@@ -278,10 +279,13 @@ function init() {
   board = createBoard();
   score = 0;
   lines = 0;
-  level = 1;
+  gameStartLevel = startLevel;
+  level = gameStartLevel;
   paused = false;
   gameOver = false;
-  dropInterval = 1000;
+  dropInterval = dropIntervalFor(level);
+  ignoreRepeat = true;
+  closePauseMenu();
   dropAccum = 0;
   lastTime = performance.now();
   next = randomPiece();
@@ -293,8 +297,13 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.code === 'KeyP') { togglePause(); return; }
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (!e.repeat) togglePause();
+    return;
+  }
+  // Con el menú abierto no se toca nada más: Tab/Enter/flechas quedan para el menú
   if (paused || gameOver) return;
+  if (isStaleRepeat(e)) { e.preventDefault(); return; }
   switch (e.code) {
     case 'ArrowLeft':
       if (!collide(current.shape, current.x - 1, current.y)) current.x--;
@@ -322,6 +331,70 @@ restartBtn.addEventListener('click', init);
 themeBtn.addEventListener('click', () => {
   setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
   themeBtn.blur(); // evita que Space/P activen el botón
+});
+
+// ---- Menú de pausa ----
+
+const pauseMenu = document.getElementById('pause-menu');
+const resumeBtn = document.getElementById('resume-btn');
+const pauseRestartBtn = document.getElementById('pause-restart-btn');
+const controlsBtn = document.getElementById('pause-controls-btn');
+const pauseControls = document.getElementById('pause-controls');
+const startLevelSelect = document.getElementById('start-level');
+
+let startLevel = 1;   // elegido en el menú; persiste entre partidas
+let gameStartLevel;   // el de la partida en curso
+let ignoreRepeat;     // descarta teclas mantenidas desde antes de reanudar/reiniciar
+
+function dropIntervalFor(lvl) {
+  return Math.max(100, 1000 - (lvl - 1) * 90);
+}
+
+// La autorrepetición se ignora hasta que haya una pulsación nueva
+function isStaleRepeat(e) {
+  if (!e.repeat) ignoreRepeat = false;
+  return ignoreRepeat;
+}
+
+function setPauseControlsVisible(visible) {
+  pauseControls.hidden = !visible;
+  controlsBtn.textContent = visible ? 'Ocultar controles' : 'Ver controles';
+  controlsBtn.setAttribute('aria-expanded', String(visible));
+}
+
+function openPauseMenu() {
+  setPauseControlsVisible(false);
+  startLevelSelect.value = String(startLevel);
+  pauseMenu.classList.remove('hidden');
+}
+
+function closePauseMenu() {
+  if (pauseMenu.contains(document.activeElement)) document.activeElement.blur();
+  pauseMenu.classList.add('hidden');
+}
+
+// La lista se copia del panel lateral para no mantenerla dos veces
+pauseControls.innerHTML = document.querySelector('.controls ul').innerHTML;
+
+// blur() evita que Space/P actúen sobre el control que se acaba de usar
+resumeBtn.addEventListener('click', () => {
+  resumeBtn.blur();
+  togglePause();
+});
+
+pauseRestartBtn.addEventListener('click', () => {
+  pauseRestartBtn.blur();
+  init();
+});
+
+controlsBtn.addEventListener('click', e => {
+  setPauseControlsVisible(pauseControls.hidden);
+  if (e.detail) controlsBtn.blur(); // con teclado (detail 0) se conserva el foco
+});
+
+startLevelSelect.addEventListener('change', () => {
+  // Sin blur(): con flechas cada paso dispara change; closePauseMenu() quita el foco
+  startLevel = Number(startLevelSelect.value);
 });
 
 setTheme('dark');

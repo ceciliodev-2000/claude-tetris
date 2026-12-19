@@ -30,5 +30,7 @@ Toda la lógica está en `game.js`, un único script clásico (sin módulos) que
 
 - Si cambias `COLS`, `ROWS` o `BLOCK`, actualiza `width`/`height` de `<canvas id="board">` en `index.html` (`COLS × BLOCK` por `ROWS × BLOCK`).
 - `drawNext()` asume una vista previa de 4×4 celdas de 30px, que coincide con el `#next-canvas` de 120×120.
-- El `dropInterval` inicial (1000) se fija en `init()` y la fórmula por nivel está en `clearLines()`.
+- La fórmula de `dropInterval` por nivel está en `dropIntervalFor()`; la usan `init()` y `clearLines()`.
+- `startLevel` (selector del menú de pausa) no se reinicia en `init()`: es un ajuste que `init()` copia a `gameStartLevel` para la partida nueva.
+- La lista de controles del menú de pausa se copia en tiempo de carga del panel lateral de `index.html`.
 - Los controles aparecen en el handler de `keydown` de `game.js`, en el panel de `index.html` y en la tabla de `README.md`.
